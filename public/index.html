@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Lounge · Live Loop Station</title>
+<meta name="description" content="A crowd-pleasing live loop station for social hangouts. Tap, jam, share.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="viz"></canvas>
+<div class="app">
+  <header>
+    <div class="brand">
+      <h1>LOOP<span>LOUNGE</span></h1>
+      <p>Tap the grid. Hit space. Jam with friends.</p>
+    </div>
+    <div class="transport">
+      <button id="play" class="big" title="Play / Stop (Space)">▶ PLAY</button>
+      <label class="knob">BPM <input id="bpm" type="range" min="70" max="170" value="112"><b id="bpmVal">112</b></label>
+      <label class="knob">SWING <input id="swing" type="range" min="0" max="60" value="10"><b id="swingVal">10%</b></label>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="group">
+      <span class="lbl">VIBE</span>
+      <button class="vibe" data-preset="house">🏠 House</button>
+      <button class="vibe" data-preset="hiphop">🎤 Hip-Hop</button>
+      <button class="vibe" data-preset="reggaeton">🔥 Reggaeton</button>
+      <button class="vibe" data-preset="chill">🌙 Lo-fi</button>
+    </div>
+    <div class="group">
+      <button id="random">🎲 Surprise me</button>
+      <button id="clear">🧹 Clear</button>
+      <button id="share">🔗 Share loop</button>
+    </div>
+  </section>
+
+  <section id="grid" class="grid" aria-label="Step sequencer"></section>
+
+  <section class="pads-wrap">
+    <div class="pads-head">
+      <span class="lbl">LIVE PADS · keys <kbd>A</kbd>–<kbd>K</kbd></span>
+      <button id="rec" title="Record pad hits into the loop (R)">⏺ REC</button>
+      <button id="drop" title="Hold for a filter build-up, release to drop (D-key free: hold Shift)">🚀 HOLD FOR DROP</button>
+    </div>
+    <div id="pads" class="pads"></div>
+  </section>
+
+  <footer>
+    <div class="meter"><span>ENERGY</span><div class="bar"><i id="energy"></i></div><b id="energyTxt">0</b></div>
+    <p>Made at DevFest Karachi 2026 · Vibe Coding Lounge · Everything is synthesized live in your browser, no samples.</p>
+  </footer>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
